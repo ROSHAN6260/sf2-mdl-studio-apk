@@ -77,150 +77,81 @@ public class MainActivity extends Activity {
 
     private void buildUI() {
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.parseColor("#090d16"));
+        root.setBackgroundColor(Color.parseColor("#14161a"));
 
         webView = new WebView(this);
         webView.setVisibility(View.GONE);
-        webView.setBackgroundColor(Color.parseColor("#090d16"));
+        webView.setBackgroundColor(Color.parseColor("#14161a"));
         configureWebView();
         root.addView(webView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
+        // Sleek Landscape Blender-Style Studio Splash Screen
         splashView = new LinearLayout(this);
-        splashView.setOrientation(LinearLayout.VERTICAL);
+        splashView.setOrientation(LinearLayout.HORIZONTAL);
         splashView.setGravity(Gravity.CENTER);
-        splashView.setPadding(64, 64, 64, 64);
-        splashView.setBackgroundColor(Color.parseColor("#090d16"));
+        splashView.setPadding(64, 32, 64, 32);
+        splashView.setBackgroundColor(Color.parseColor("#14161a"));
 
+        // Left: Crisp 3D App Icon
         ImageView logoView = new ImageView(this);
         logoView.setImageResource(R.mipmap.ic_launcher);
-        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(240, 240);
-        logoLp.bottomMargin = 28;
-        splashView.addView(logoView, logoLp);
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(220, 220);
+        logoLp.setMargins(0, 0, 56, 0);
+        logoView.setLayoutParams(logoLp);
+        splashView.addView(logoView);
+
+        // Right: Clean Studio Branding & Slim Horizontal Loader
+        LinearLayout infoCol = new LinearLayout(this);
+        infoCol.setOrientation(LinearLayout.VERTICAL);
+        infoCol.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView title = new TextView(this);
-        title.setText("SF2 MDL Studio Pro v23");
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(20f);
-        title.setGravity(Gravity.CENTER);
-        splashView.addView(title);
+        title.setText("SF2 MDL STUDIO PRO");
+        title.setTextColor(Color.parseColor("#f8fafc"));
+        title.setTextSize(26);
+        title.setTypeface(null, Typeface.BOLD);
+        infoCol.addView(title);
 
-        TextView badge = new TextView(this);
-        badge.setText("Standalone Edition (Embedded Python — No Termux)");
-        badge.setTextColor(Color.parseColor("#38bdf8"));
-        badge.setTextSize(12.5f);
-        badge.setGravity(Gravity.CENTER);
-        badge.setPadding(0, 8, 0, 32);
-        splashView.addView(badge);
+        TextView sub = new TextView(this);
+        sub.setText("v24  •  3D Armor, Cloth Physics & Pose Engine");
+        sub.setTextColor(Color.parseColor("#f99426"));
+        sub.setTextSize(13.5f);
+        sub.setPadding(0, 6, 0, 22);
+        infoCol.addView(sub);
 
-        progressBar = new ProgressBar(this);
-        splashView.addView(progressBar);
+        ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        pb.setIndeterminate(true);
+        pb.getIndeterminateDrawable().setColorFilter(
+                Color.parseColor("#38bdf8"), android.graphics.PorterDuff.Mode.SRC_IN);
+        LinearLayout.LayoutParams pbLp = new LinearLayout.LayoutParams(420, 14);
+        pb.setLayoutParams(pbLp);
+        infoCol.addView(pb);
 
         statusText = new TextView(this);
-        statusText.setText("Starting embedded Python engine...");
-        statusText.setTextColor(Color.parseColor("#34d399"));
-        statusText.setTextSize(14f);
-        statusText.setGravity(Gravity.CENTER);
-        statusText.setPadding(0, 24, 0, 8);
-        splashView.addView(statusText);
-
-        subText = new TextView(this);
-        subText.setText("Pehli baar open hone mein 5-10 second lag sakte hain.");
-        subText.setTextColor(Color.parseColor("#94a3b8"));
-        subText.setTextSize(12f);
-        subText.setGravity(Gravity.CENTER);
-        splashView.addView(subText);
+        statusText.setText("Loading 3D Workspace...");
+        statusText.setTextColor(Color.parseColor("#94a3b8"));
+        statusText.setTextSize(12.5f);
+        statusText.setPadding(0, 14, 0, 0);
+        infoCol.addView(statusText);
 
         permBtn = new Button(this);
-        permBtn.setText("Allow All Files Access (/sdcard/SF2)");
+        permBtn.setText("Grant Storage Permission");
+        permBtn.setBackgroundColor(Color.parseColor("#f99426"));
+        permBtn.setTextColor(Color.parseColor("#14161a"));
         permBtn.setVisibility(View.GONE);
+        LinearLayout.LayoutParams btnLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        btnLp.setMargins(0, 20, 0, 0);
+        permBtn.setLayoutParams(btnLp);
         permBtn.setOnClickListener(v -> requestStoragePermission());
-        splashView.addView(permBtn);
+        infoCol.addView(permBtn);
 
-        retryBtn = new Button(this);
-        retryBtn.setText("Retry Launch");
-        retryBtn.setVisibility(View.GONE);
-        retryBtn.setOnClickListener(v -> startEmbeddedStudio());
-        splashView.addView(retryBtn);
-
+        splashView.addView(infoCol);
         root.addView(splashView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         setContentView(root);
-    }
-
-    private boolean hasStoragePermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            return Environment.isExternalStorageManager();
-        }
-        return checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
-    }
-
-    private void showStoragePrompt() {
-        progressBar.setVisibility(View.GONE);
-        permBtn.setVisibility(View.VISIBLE);
-        statusText.setText("Storage Permission Zaroori Hai");
-        subText.setText("/sdcard/SF2 folder se bundles aur models read/save karne ke liye permission allow karein.");
-        requestStoragePermission();
-    }
-
-    private void requestStoragePermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            try {
-                Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
-                intent.setData(Uri.parse("package:" + getPackageName()));
-                startActivityForResult(intent, REQ_STORAGE_PERM);
-            } catch (Exception e) {
-                Intent intent = new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
-                startActivityForResult(intent, REQ_STORAGE_PERM);
-            }
-        } else {
-            requestPermissions(new String[]{
-                    Manifest.permission.READ_EXTERNAL_STORAGE,
-                    Manifest.permission.WRITE_EXTERNAL_STORAGE
-            }, REQ_STORAGE_PERM);
-        }
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (activePort == 0 && hasStoragePermission() && permBtn.getVisibility() == View.VISIBLE) {
-            permBtn.setVisibility(View.GONE);
-            startEmbeddedStudio();
-        }
-    }
-
-    private void startEmbeddedStudio() {
-        progressBar.setVisibility(View.VISIBLE);
-        retryBtn.setVisibility(View.GONE);
-        permBtn.setVisibility(View.GONE);
-        statusText.setText("Starting embedded Python engine...");
-        subText.setText("Blender-Style 3D Armor & Pose Studio load ho raha hai...");
-
-        new Thread(() -> {
-            try {
-                if (!Python.isStarted()) {
-                    Python.start(new AndroidPlatform(MainActivity.this));
-                }
-                PyObject entry = Python.getInstance().getModule("android_entry");
-                int port = entry.callAttr("start_server", 8080).toInt();
-                activePort = port;
-                final String url = "http://127.0.0.1:" + port + "/";
-                uiHandler.post(() -> {
-                    webView.setVisibility(View.VISIBLE);
-                    webView.loadUrl(url);
-                });
-            } catch (final Throwable t) {
-                t.printStackTrace();
-                uiHandler.post(() -> {
-                    progressBar.setVisibility(View.GONE);
-                    retryBtn.setVisibility(View.VISIBLE);
-                    statusText.setText("Startup Error");
-                    subText.setText(String.valueOf(t.getMessage()));
-                });
-            }
-        }).start();
     }
 
     private void configureWebView() {

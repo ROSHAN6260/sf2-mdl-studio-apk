@@ -38,12 +38,12 @@ jobs:
       - name: Rename & Verify Output APK
         run: |
           mkdir -p out_apk
-          cp app/build/outputs/apk/debug/app-debug.apk out_apk/SF2_MDL_Studio_Pro_v23.apk
-          ls -lh out_apk/SF2_MDL_Studio_Pro_v23.apk
+          cp app/build/outputs/apk/debug/app-debug.apk out_apk/SF2_MDL_Studio_Pro_v24_Final.apk
+          ls -lh out_apk/SF2_MDL_Studio_Pro_v24_Final.apk
 
       - name: Upload MDL Studio APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SF2_MDL_Studio_Pro_v23_APK
-          path: out_apk/SF2_MDL_Studio_Pro_v23.apk
+          name: SF2_MDL_Studio_Pro_v24_Final_APK
+          path: out_apk/SF2_MDL_Studio_Pro_v24_Final.apk
           retention-days: 30

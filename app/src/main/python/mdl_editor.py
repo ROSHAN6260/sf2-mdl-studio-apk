@@ -1309,7 +1309,7 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
 
 <header>
   <div class="brand">
-    <div class="logo-dot">v23</div>
+    <div class="logo-dot">v24</div>
     <h1>SF2 MDL</h1>
     <button class="bl-menu-btn" id="blAddMenuBtn" onclick="toggleBlenderMenu()">+ Add &#9662;</button>
     <button class="bl-menu-btn" style="background:#1e3a5f; border-color:#38bdf8;" onclick="blAction('tab', 'transform')">&#9881; Adjust</button>
@@ -1336,6 +1336,9 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
       <button class="bl-pop-item" onclick="blAction('tab', 'build')"><span class="ic">👒</span>Samurai Kasa Hat</button>
       <button class="bl-pop-item" onclick="blAction('bw', 'sode_shoulders')"><span class="ic">🥋</span>Sode Shoulders</button>
       <button class="bl-pop-item" onclick="blAction('bw', 'oni_horns')"><span class="ic">👹</span>Oni Demon Horns</button>
+      <button class="bl-pop-item" onclick="blAction('bw', 'kabuto_crest')"><span class="ic">🌙</span>Kabuto Moon Crest</button>
+      <button class="bl-pop-item" onclick="blAction('bw', 'halo_crown')"><span class="ic">⭕</span>Divine Halo Ring</button>
+      <button class="bl-pop-item" onclick="blAction('bw', 'kitsune_ears')"><span class="ic">🦊</span>Kitsune Fox Ears</button>
       <button class="bl-pop-item" onclick="blAction('tab', 'project')"><span class="ic">📂</span>Import XML / OBJ</button>
     </div>
     <div class="bl-pop-col">
@@ -1347,6 +1350,10 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
       <button class="bl-pop-item" onclick="blAction('bw', 'war_fan')"><span class="ic">🪭</span>Samurai War Fan</button>
       <button class="bl-pop-item" onclick="blAction('bw', 'ninja_scroll')"><span class="ic">📜</span>Ninja Scroll</button>
       <button class="bl-pop-item" onclick="blAction('bw', 'demon_wings')"><span class="ic">🦇</span>Demon Wings</button>
+      <button class="bl-pop-item" onclick="blAction('bw', 'dual_axes')"><span class="ic">🪓</span>Twin Battle Axes</button>
+      <button class="bl-pop-item" onclick="blAction('bw', 'kanabo_club')"><span class="ic">🏏</span>Oni Kanabo Club</button>
+      <button class="bl-pop-item" onclick="blAction('bw', 'sashimono_flag')"><span class="ic">🚩</span>Samurai Back Banner</button>
+      <button class="bl-pop-item" onclick="blAction('bw', 'dragon_tail')"><span class="ic">🐉</span>Swinging Dragon Tail</button>
     </div>
     <div class="bl-pop-col">
       <h5>Cloth &amp; Hanging</h5>
@@ -2114,6 +2121,13 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
         <option value="twin_naginata">Twin Crossed Naginata / Spears (दो भाले)</option>
         <option value="ninja_scroll">Giant Shinobi Scroll + Ribbons (निंजा स्क्रॉल)</option>
         <option value="demon_wings">Demon / Shadow Wings (पंख)</option>
+        <option value="kabuto_crest">Samurai Kabuto Crescent Crest (चाँद-ताज — HELMET)</option>
+        <option value="halo_crown">Divine Floating Halo Ring (प्रभामंडल — HELMET)</option>
+        <option value="kitsune_ears">Kitsune Fox Ears (लोमड़ी के कान — HELMET)</option>
+        <option value="dual_axes">Twin Crossed Battle Axes (दो क्रॉस कुल्हाड़ी)</option>
+        <option value="kanabo_club">Giant Oni Kanabo Club (राक्षसी गदा)</option>
+        <option value="sashimono_flag">Samurai Back War Banner (पीठ का युद्ध ध्वज)</option>
+        <option value="dragon_tail">Swinging Dragon / Demon Tail (हिलती ड्रैगन पूँछ — HIP)</option>
       </select>
       <select id="bwSideSel" style="width:92px;" onchange="liveUpdateBackWeapon()">
         <option value="1" selected>Right Tilt</option>
@@ -7698,8 +7712,6 @@ function buildBackWeapon(forceNew = false, skipUndo = false) {
     addCapSeg(rotXY(0, -25, -2), rotXY(0, -20, -2), 3.8, 4.5);
     addCapSeg(rotXY(0, -20, -2), rotXY(0, 14, -2), 4.4, 6.4);
     addCapSeg(rotXY(0, 12.5, -2), rotXY(0, 16.5, -2), 7.2, 7.0);
-    addCapSeg(rotXY(-2, 10, 1), rotXY(14 * cfg.side, 22, 6), 1.5, 1.5);
-    addCapSeg(rotXY(2, -16, 1), rotXY(-14 * cfg.side, -24, 6), 1.5, 1.5);
     const offsets = [[-3.2, -1.6], [-1.2, -2.6], [1.2, -2.6], [3.2, -1.6], [-1.8, 1.2], [1.8, 1.2]];
     offsets.forEach(([ox, oz], k) => {
       const fan = (k - 2.5) * 1.45;
@@ -7772,6 +7784,122 @@ function buildBackWeapon(forceNew = false, skipUndo = false) {
       addCapSeg(rotXY(s * 10, 8, -5, 0), rotXY(s * 26, -10, -12, 0), 2.4, 0.9);
       addCapSeg(rotXY(s * 8, 2, -4, 0), rotXY(s * 18, -18, -10, 0), 2.0, 0.8);
     });
+  } else if (cfg.preset === 'kabuto_crest') {
+    // Iconic Samurai Kabuto Crescent Moon Crest (Maedate) on forehead (HELMET rig)
+    const hd = BASE_BONES.NHead, tp = BASE_BONES.NTop;
+    const hy = (hd[1] + tp[1]) * 0.5 + 8 + cfg.offY * 0.3, hz = hd[2] + 12.5 + cfg.offZ * 0.3;
+    // Center medallion
+    addCapSegRig([hd[0], hy - 2 * sc, hz], [hd[0], hy + 3 * sc, hz], 3.4, 3.4, 'HELMET');
+    [-1, 1].forEach(s => {
+      const p0 = [hd[0] + s * 2 * sc, hy, hz];
+      const p1 = [hd[0] + s * 14 * sc, hy + 8 * sc, hz + 1.5 * sc];
+      const p2 = [hd[0] + s * 21 * sc, hy + 21 * sc, hz - 1 * sc];
+      addCapSegRig(p0, p1, 2.2, 1.8, 'HELMET');
+      addCapSegRig(p1, p2, 1.8, 0.45, 'HELMET');
+    });
+  } else if (cfg.preset === 'halo_crown') {
+    // Divine 10-segment Floating Halo Ring behind the head (HELMET rig)
+    const hd = BASE_BONES.NHead, tp = BASE_BONES.NTop;
+    const hx = hd[0], hy = tp[1] + 5 + cfg.offY * 0.3, hz = hd[2] - 12 + cfg.offZ * 0.3;
+    const radH = 22 * sc, segs = 10;
+    for (let i = 0; i < segs; i++) {
+      const a1 = (i / segs) * Math.PI * 2, a2 = ((i + 1) / segs) * Math.PI * 2;
+      addCapSegRig(
+        [hx + Math.cos(a1) * radH, hy + Math.sin(a1) * radH, hz],
+        [hx + Math.cos(a2) * radH, hy + Math.sin(a2) * radH, hz],
+        1.55, 1.55, 'HELMET'
+      );
+    }
+  } else if (cfg.preset === 'kitsune_ears') {
+    // Sharp Twin Kitsune Fox Ears on top of head (HELMET rig)
+    const hd = BASE_BONES.NHead, tp = BASE_BONES.NTop;
+    const hy = tp[1] - 2 + cfg.offY * 0.3, hz = hd[2] + 2 + cfg.offZ * 0.3;
+    [-1, 1].forEach(s => {
+      addCapSegRig([hd[0] + s * 6.5 * sc, hy, hz], [hd[0] + s * 11 * sc, hy + 16 * sc, hz - 1 * sc], 4.2, 0.7, 'HELMET');
+      addCapSegRig([hd[0] + s * 5 * sc, hy + 2 * sc, hz + 1.5 * sc], [hd[0] + s * 10.5 * sc, hy + 15 * sc, hz - 0.5 * sc], 2.5, 0.5, 'HELMET');
+    });
+  } else if (cfg.preset === 'dual_axes') {
+    // Twin Crossed Battle Axes on back
+    [-1, 1].forEach(dir => {
+      const a = (30 * dir + cfg.angle * 0.3) * Math.PI / 180;
+      const zOff = dir > 0 ? -1.5 : -4.0;
+      addCapSeg(rotXY(0, -34, zOff, a), rotXY(0, 26, zOff, a), 1.6, 1.9);
+      // Heavy double-sided axe head
+      addCapSeg(rotXY(-9, 17, zOff, a), rotXY(9, 17, zOff, a), 5.6, 5.6);
+      addCapSeg(rotXY(-7, 23, zOff, a), rotXY(7, 23, zOff, a), 3.6, 3.6);
+    });
+  } else if (cfg.preset === 'kanabo_club') {
+    // Giant Oni Spiked Kanabo War Club across the back
+    addCapSeg(rotXY(0, -40, -3), rotXY(0, -14, -3), 2.1, 2.5);
+    addCapSeg(rotXY(0, -14, -3), rotXY(0, 34, -3), 3.2, 6.4);
+    // Stud rings along the heavy barrel
+    [-4, 8, 20, 30].forEach(yy => {
+      addCapSeg(rotXY(-5.5, yy, -3), rotXY(5.5, yy, -3), 1.3, 1.3);
+    });
+  } else if (cfg.preset === 'sashimono_flag') {
+    // Samurai Back War Banner: Rigid L-Pole + Waving Cloth Flag!
+    const pBase = rotXY(6 * cfg.side, -18, -4, 0);
+    const pTop = rotXY(6 * cfg.side, 48, -6, 0);
+    const pArm = rotXY(6 * cfg.side, 48, -28, 0);
+    addCapSeg(pBase, pTop, 1.5, 1.3);
+    addCapSeg(pTop, pArm, 1.2, 1.0);
+    // Waving cloth banner hanging from top arm
+    const rows = 5, cols = 4, verts = [], faces = [], clothSet = new Set();
+    for (let r = 0; r < rows; r++) {
+      const t = r / (rows - 1);
+      for (let c = 0; c < cols; c++) {
+        const u = c / (cols - 1);
+        const idx = verts.length;
+        verts.push([
+          pTop[0] + (pArm[0] - pTop[0]) * u,
+          pTop[1] - t * 44 * sc,
+          pTop[2] + (pArm[2] - pTop[2]) * u - Math.sin(t * Math.PI) * 2.0
+        ]);
+        if (r >= 1 && c >= 1) clothSet.add(idx);
+      }
+    }
+    for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+      const a = r * cols + c, b = a + 1, d = a + cols, e = d + 1;
+      faces.push([a, b, e], [a, e, d]);
+    }
+    const startIdx = MODEL.nodes.length;
+    verts.forEach((v, idx) => {
+      const isCl = clothSet.has(idx);
+      MODEL.nodes.push({
+        name: `${pref}F${idx}`, type: isCl ? 'Node' : 'MacroNode',
+        x: v[0], y: v[1], z: v[2],
+        mass: isCl ? 0.14 : 1.0, fixed: false, cloth: isCl, attenuation: isCl ? 0.36 : 0.35,
+        children: [], lcc: [], part: partName, rig_override: 'CHEST'
+      });
+    });
+    faces.forEach(([a, b, c], fi) => {
+      MODEL.tris.push({ name: `${pref}FT${fi}`, n1: MODEL.nodes[startIdx + a].name, n2: MODEL.nodes[startIdx + b].name, n3: MODEL.nodes[startIdx + c].name });
+    });
+  } else if (cfg.preset === 'dragon_tail') {
+    // Multi-segment Swinging Dragon / Demon Tail attached to Hip (HIP rig + Cloth=1!)
+    const hp = [(BASE_BONES.NHip_1[0] + BASE_BONES.NHip_2[0]) * 0.5, (BASE_BONES.NHip_1[1] + BASE_BONES.NHip_2[1]) * 0.5 + cfg.offY * 0.3, (BASE_BONES.NHip_1[2] + BASE_BONES.NHip_2[2]) * 0.5 - 8 + cfg.offZ * 0.3];
+    const segs = 6;
+    let prevName = null;
+    for (let s = 0; s <= segs; s++) {
+      const t = s / segs;
+      const nm = `${pref}Tail${s}`;
+      const isCl = s >= 1;
+      MODEL.nodes.push({
+        name: nm, type: isCl ? 'Node' : 'MacroNode',
+        x: hp[0],
+        y: hp[1] - t * 34 * sc + Math.sin(t * Math.PI) * 6 * sc,
+        z: hp[2] - t * 52 * sc,
+        mass: isCl ? Number((0.12 + t * 0.12).toFixed(2)) : 1.0,
+        fixed: false, cloth: isCl, attenuation: isCl ? 0.28 : 0.35,
+        children: [], lcc: [], part: partName, rig_override: 'HIP'
+      });
+      if (prevName) {
+        const ed = `${pref}TE${s}`;
+        MODEL.edges.push({ name: ed, end1: prevName, end2: nm, collisible: false });
+        MODEL.capsules.push({ name: `Capsule_${pref}T${s}`, edge: ed, r1: (4.8 - t * 3.4) * sc, r2: (4.2 - t * 3.2) * sc, m1: 0, m2: 0, part: partName });
+      }
+      prevName = nm;
+    }
   }
 
   BW_CONFIGS[partName] = cfg;
