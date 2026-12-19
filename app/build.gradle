@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'com.roshanx.sf2studio'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.roshanx.sf2mdlstudio"
+        minSdk 24
+        targetSdk 34
+        versionCode 22
+        versionName "22.0-MDL-Blender"
+
+        ndk {
+            abiFilters "arm64-v8a"
+        }
+    }
+
+    buildTypes {
+        debug { minifyEnabled false }
+        release { minifyEnabled false }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = "3.11"
+        buildPython("python3")
+    }
+}
