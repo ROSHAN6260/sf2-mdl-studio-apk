@@ -165,6 +165,80 @@ public class MainActivity extends Activity {
         setContentView(root);
     }
 
+    private boolean hasStoragePermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return Environment.isExternalStorageManager();
+        }
+        return checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void showStoragePrompt() {
+        progressBar.setVisibility(View.GONE);
+        permBtn.setVisibility(View.VISIBLE);
+        statusText.setText("Storage Permission Zaroori Hai");
+        subText.setText("/sdcard/SF2 folder se bundles aur models read/save karne ke liye permission allow karein.");
+        requestStoragePermission();
+    }
+
+    private void requestStoragePermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
+                intent.setData(Uri.parse("package:" + getPackageName()));
+                startActivityForResult(intent, REQ_STORAGE_PERM);
+            } catch (Exception e) {
+                Intent intent = new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+                startActivityForResult(intent, REQ_STORAGE_PERM);
+            }
+        } else {
+            requestPermissions(new String[]{
+                    Manifest.permission.READ_EXTERNAL_STORAGE,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE
+            }, REQ_STORAGE_PERM);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (activePort == 0 && hasStoragePermission() && permBtn.getVisibility() == View.VISIBLE) {
+            permBtn.setVisibility(View.GONE);
+            startEmbeddedStudio();
+        }
+    }
+
+    private void startEmbeddedStudio() {
+        progressBar.setVisibility(View.VISIBLE);
+        retryBtn.setVisibility(View.GONE);
+        permBtn.setVisibility(View.GONE);
+        statusText.setText("Starting embedded Python engine...");
+        subText.setText("Blender-Style 3D Armor & Pose Studio load ho raha hai...");
+
+        new Thread(() -> {
+            try {
+                if (!Python.isStarted()) {
+                    Python.start(new AndroidPlatform(MainActivity.this));
+                }
+                PyObject entry = Python.getInstance().getModule("android_entry");
+                int port = entry.callAttr("start_server", 8080).toInt();
+                activePort = port;
+                final String url = "http://127.0.0.1:" + port + "/";
+                uiHandler.post(() -> {
+                    webView.setVisibility(View.VISIBLE);
+                    webView.loadUrl(url);
+                });
+            } catch (final Throwable t) {
+                t.printStackTrace();
+                uiHandler.post(() -> {
+                    progressBar.setVisibility(View.GONE);
+                    retryBtn.setVisibility(View.VISIBLE);
+                    statusText.setText("Startup Error");
+                    subText.setText(String.valueOf(t.getMessage()));
+                });
+            }
+        }).start();
+    }
+
     private void configureWebView() {
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
