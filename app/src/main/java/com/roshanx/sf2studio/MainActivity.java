@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -113,14 +114,16 @@ public class MainActivity extends Activity {
         title.setTypeface(null, Typeface.BOLD);
         infoCol.addView(title);
 
-        TextView sub = new TextView(this);
+        subText = new TextView(this);
+        TextView sub = subText;
         sub.setText("v24  •  3D Armor, Cloth Physics & Pose Engine");
         sub.setTextColor(Color.parseColor("#f99426"));
         sub.setTextSize(13.5f);
         sub.setPadding(0, 6, 0, 22);
         infoCol.addView(sub);
 
-        ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        ProgressBar pb = progressBar;
         pb.setIndeterminate(true);
         pb.getIndeterminateDrawable().setColorFilter(
                 Color.parseColor("#38bdf8"), android.graphics.PorterDuff.Mode.SRC_IN);
@@ -146,6 +149,14 @@ public class MainActivity extends Activity {
         permBtn.setLayoutParams(btnLp);
         permBtn.setOnClickListener(v -> requestStoragePermission());
         infoCol.addView(permBtn);
+
+        retryBtn = new Button(this);
+        retryBtn.setText("Retry");
+        retryBtn.setBackgroundColor(Color.parseColor("#38bdf8"));
+        retryBtn.setTextColor(Color.parseColor("#14161a"));
+        retryBtn.setVisibility(View.GONE);
+        retryBtn.setOnClickListener(v -> startEmbeddedStudio());
+        infoCol.addView(retryBtn);
 
         splashView.addView(infoCol);
         root.addView(splashView, new FrameLayout.LayoutParams(
