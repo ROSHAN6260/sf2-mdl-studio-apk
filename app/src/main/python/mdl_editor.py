@@ -1270,6 +1270,32 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
   }
   .bl-pop-item:hover { background: #4772b3; color: #fff; }
   .bl-pop-item span.ic { width: 15px; text-align: center; opacity: 0.9; }
+
+  /* ===== v23 UNIFIED ADJUST HUB + BLENDER OUTLINER PART MANAGER ===== */
+  body.blender-ui .xf-row { gap: 3px !important; margin-bottom: 5px !important; }
+  body.blender-ui .xf-lbl { width: 54px !important; font-size: 10px !important; flex-shrink: 0; }
+  body.blender-ui .xf-val { width: 32px !important; font-size: 10px !important; text-align: right; flex-shrink: 0; }
+  body.blender-ui .xf-row input[type="range"] { min-width: 0 !important; flex: 1 !important; }
+  body.blender-ui .xf-row .btn.sm { padding: 2px 5px !important; font-size: 10px !important; }
+  #partsStrip {
+    display: flex; flex-direction: column; gap: 4px; max-height: 112px;
+    overflow-y: auto; padding: 4px 6px !important; background: #191919 !important;
+    border-bottom: 1px solid #333;
+  }
+  .outliner-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    padding: 4px 6px; border-radius: 5px; background: #262626; border: 1px solid #383838;
+    font-size: 11px; color: #e2e8f0; cursor: pointer;
+  }
+  .outliner-row.active { background: #1e3a5f; border-color: #38bdf8; color: #fff; font-weight: 700; }
+  .outliner-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .outliner-acts { display: flex; gap: 3px; flex-shrink: 0; }
+  .ol-btn {
+    border: 1px solid #475569; background: #1e293b; color: #e2e8f0;
+    border-radius: 4px; padding: 2px 6px; font-size: 11px; cursor: pointer; line-height: 1.2;
+  }
+  .ol-btn.del { background: #7f1d1d; border-color: #ef4444; color: #fecaca; font-weight: 700; }
+  .ol-btn.on { background: #38bdf8; color: #090d16; border-color: #38bdf8; }
 </style>
 </head>
 <body>
@@ -1283,9 +1309,10 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
 
 <header>
   <div class="brand">
-    <div class="logo-dot">v22</div>
+    <div class="logo-dot">v23</div>
     <h1>SF2 MDL</h1>
     <button class="bl-menu-btn" id="blAddMenuBtn" onclick="toggleBlenderMenu()">+ Add &#9662;</button>
+    <button class="bl-menu-btn" style="background:#1e3a5f; border-color:#38bdf8;" onclick="blAction('tab', 'transform')">&#9881; Adjust</button>
     <button class="bl-menu-btn" onclick="blAction('tab', 'capsules')">Armor</button>
     <button class="bl-menu-btn" onclick="blAction('tab', 'build')">Weapons</button>
     <button class="bl-menu-btn" onclick="blAction('tab', 'dots')">Dots</button>
@@ -1359,8 +1386,8 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
     <button class="btn sec" id="modePosebone" onclick="setTool('posebone')" title="Pose Bone (Drag Bone)">&#129460;</button>
     <button class="btn sec" id="modeSnapbone" onclick="setTool('snapbone')" title="Snap Armor to Bone">&#129522;</button>
     <button class="btn sec" id="modeErase" onclick="setTool('erase')" title="Erase">&#9003;</button>
-    <button class="btn warn" id="btnPose" onclick="togglePose()">Pose: Standing</button>
-    <button class="btn" id="btnPlay" onclick="toggleAnim()">&#9654; Anim</button>
+    <button class="btn warn" id="btnPose" onclick="togglePose()" title="Toggle Pose (Standing / Official)">&#129485;</button>
+    <button class="btn" id="btnPlay" onclick="toggleAnim()" title="Play / Pause Animation">&#9654;</button>
     <select id="animTypeSel" title="Combat Motion Preview" style="padding:4px 6px; font-size:11px; background:#0f172a; color:#38bdf8; border-color:#38bdf8;">
       <option value="idle" selected>Idle</option>
       <option value="kick">Kick</option>
@@ -1411,7 +1438,7 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
 
 <div class="tabs">
   <div class="tab active" onclick="switchTab('project', this)">1. Import & Fit</div>
-  <div class="tab" onclick="switchTab('transform', this)">2. Easy Move & Rotate</div>
+  <div class="tab" onclick="switchTab('transform', this)">2. Adjust &amp; Shape</div>
   <div class="tab" onclick="switchTab('dots', this)">3. Dots & Sculpt</div>
   <div class="tab" onclick="switchTab('capsules', this)">4. Per-Capsule & Combo</div>
   <div class="tab" onclick="switchTab('build', this)">5. Scratch & Shapes</div>
@@ -1502,6 +1529,33 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
 
 <!-- TAB 2: EASY MOVE, FINE ROTATE & SCALE SLIDERS -->
 <div id="tab-transform" class="view">
+  <div class="card" id="adjustHubCard" style="border-color:#f59e0b; background:#23201a;">
+    <div class="row" style="justify-content:space-between; margin-bottom:5px;">
+      <b id="adjPartTitle" style="color:#facc15; font-size:12px;">Active: All Parts</b>
+      <button class="btn danger sm" onclick="deleteActivePartConfirm()" style="font-weight:700; padding:4px 9px;">&#128465; Delete Part</button>
+    </div>
+    <div class="row" style="gap:4px; margin-bottom:5px;">
+      <select id="adjQuickBoneSel" style="flex:1; padding:3px 5px; font-size:11px;">
+        <option value="NChest">Chest (Peeth/Seena)</option>
+        <option value="NHead">Head (Sir/Helmet)</option>
+        <option value="NNeck">Neck (Gala)</option>
+        <option value="NShoulder_1">Right Shoulder</option>
+        <option value="NShoulder_2">Left Shoulder</option>
+        <option value="NElbow_1">Right Arm / Elbow</option>
+        <option value="NElbow_2">Left Arm / Elbow</option>
+        <option value="NHip_1">Waist / Hip</option>
+        <option value="NKnee_1">Right Leg / Knee</option>
+        <option value="NKnee_2">Left Leg / Knee</option>
+      </select>
+      <button class="btn blue sm" onclick="snapActivePartToQuickBone()">&#129522; Snap</button>
+    </div>
+    <div class="row" style="gap:4px; margin-bottom:0;">
+      <button class="btn sec sm" onclick="duplicateActivePart()" style="flex:1;">&#128203; Duplicate</button>
+      <button class="btn sec sm" onclick="toggleLockActivePart()" style="flex:1;">&#128274; Lock</button>
+      <button class="btn sec sm" onclick="toggleHideActivePart()" style="flex:1;">&#128065; Hide</button>
+      <button class="btn warn sm" onclick="fitCamera()" style="flex:1;">&#127919; Fit</button>
+    </div>
+  </div>
   <div class="card" style="border-color:#38bdf8;">
     <div class="row" style="justify-content:space-between; margin-bottom:6px;">
       <h4 style="margin:0; color:#38bdf8;">Easy Fine Transform (Live Sliders + 0.5 / 1° Buttons)</h4>
@@ -7944,18 +7998,139 @@ function blAction(kind, val) {
     const sel = document.getElementById('bwPresetSel');
     if (sel) sel.value = val;
     if (typeof buildBackWeapon === 'function') buildBackWeapon(true);
+    openAdjustHub();
   } else if (kind === 'hp') {
     const sel = document.getElementById('hpPresetSel');
     if (sel) sel.value = val;
     if (typeof buildHangingProp === 'function') buildHangingProp(true);
+    openAdjustHub();
   } else if (kind === 'sig') {
     if (typeof spawnSignaturePiece === 'function') spawnSignaturePiece(val);
+    openAdjustHub();
   } else if (kind === 'limb') {
     if (typeof spawnLimbDesign === 'function') spawnLimbDesign(val);
+    openAdjustHub();
   } else if (kind === 'fn' && typeof window[val] === 'function') {
     window[val]();
   }
 }
+
+
+// ==============================================================================
+// v23 ENGINE: BLENDER OUTLINER PART MANAGER + UNIFIED ADJUST HUB + SAFE DELETE
+// ==============================================================================
+function openAdjustHub() {
+  document.body.classList.remove('panel-collapsed');
+  const tabs = document.querySelectorAll('.tabs .tab');
+  if (tabs[1]) switchTab('transform', tabs[1]);
+  updateAdjustHubHeader();
+  setTimeout(() => { resizeGL(); renderGL(); }, 160);
+}
+
+function updateAdjustHubHeader() {
+  const el = document.getElementById('adjPartTitle');
+  if (!el) return;
+  if (!ACTIVE_PART || ACTIVE_PART === 'ALL') {
+    el.textContent = `Active: All Parts (${MODEL.nodes.length} dots)`;
+  } else {
+    const cnt = MODEL.nodes.filter(n => (n.part || 'Main') === ACTIVE_PART).length;
+    const lk = LOCKED_PARTS.has(ACTIVE_PART) ? ' 🔒' : '';
+    el.textContent = `Active: ${ACTIVE_PART} (${cnt} dots)${lk}`;
+  }
+}
+
+function deleteActivePartConfirm() {
+  if (!MODEL.nodes.length) return setStatus('Delete karne ke liye koi custom part nahi hai.');
+  if (!ACTIVE_PART || ACTIVE_PART === 'ALL') {
+    if (confirm('Kya aap saare custom parts delete karna chahte hain?')) clearCustomModel();
+    return;
+  }
+  const nm = ACTIVE_PART;
+  deletePartByName(nm);
+  updateAdjustHubHeader();
+  setStatus(`🗑 Deleted "${nm}"! (Galti se hua ho to upar Undo dabayein)`);
+}
+
+function toggleHideActivePart() {
+  if (!ACTIVE_PART || ACTIVE_PART === 'ALL') return setStatus('Hide karne ke liye pehle koi ek part chunein.');
+  if (HIDDEN_PARTS.has(ACTIVE_PART)) HIDDEN_PARTS.delete(ACTIVE_PART);
+  else HIDDEN_PARTS.add(ACTIVE_PART);
+  refreshPartDropdown(); rebuildModelBuffers();
+}
+
+function snapActivePartToQuickBone() {
+  const bName = document.getElementById('adjQuickBoneSel')?.value || 'NChest';
+  snapSelectedToBone(bName);
+  updateAdjustHubHeader();
+}
+
+function duplicateActivePart() {
+  if (!ACTIVE_PART || ACTIVE_PART === 'ALL') return setStatus('Duplicate karne ke liye koi ek part chunein!');
+  const srcNodes = MODEL.nodes.filter(n => (n.part || 'Main') === ACTIVE_PART);
+  if (!srcNodes.length) return;
+  pushUndo();
+  const newPart = `${ACTIVE_PART}_Copy${PART_COUNTER++}`;
+  const nameMap = {};
+  srcNodes.forEach((n, idx) => {
+    const nn = `${n.name}_c${PART_COUNTER}_${idx}`;
+    nameMap[n.name] = nn;
+    MODEL.nodes.push({
+      ...n, name: nn, x: n.x + 8, y: n.y, z: n.z,
+      children: [], lcc: [], part: newPart
+    });
+  });
+  const srcSet = new Set(srcNodes.map(n => n.name));
+  const edgeMap = {};
+  MODEL.edges.forEach((e, idx) => {
+    if (srcSet.has(e.end1) && srcSet.has(e.end2)) {
+      const ne = `${e.name}_c${PART_COUNTER}_${idx}`;
+      edgeMap[e.name] = ne;
+      MODEL.edges.push({ ...e, name: ne, end1: nameMap[e.end1], end2: nameMap[e.end2] });
+    }
+  });
+  MODEL.tris.forEach((t, idx) => {
+    if (srcSet.has(t.n1) && srcSet.has(t.n2) && srcSet.has(t.n3)) {
+      MODEL.tris.push({ name: `${t.name}_c${PART_COUNTER}_${idx}`, n1: nameMap[t.n1], n2: nameMap[t.n2], n3: nameMap[t.n3] });
+    }
+  });
+  (MODEL.capsules || []).forEach((c, idx) => {
+    if (edgeMap[c.edge]) {
+      MODEL.capsules.push({ ...c, name: `${c.name}_c${PART_COUNTER}_${idx}`, edge: edgeMap[c.edge], part: newPart });
+    }
+  });
+  ACTIVE_PART = newPart;
+  refreshPartDropdown(); rebuildModelBuffers(); updateAdjustHubHeader();
+  setStatus(`📋 Duplicated into "${newPart}"!`);
+}
+
+// Override renderPartsStrip with clean, easy-to-tap Blender Outliner rows!
+renderPartsStrip = function(parts) {
+  const strip = document.getElementById('partsStrip');
+  if (!strip) return;
+  updateAdjustHubHeader();
+  if (!parts || !parts.length) {
+    strip.innerHTML = '<div style="font-size:11px; color:#94a3b8; padding:2px 4px;">Scene Outliner: Upar <b>+ Add ▾</b> se Armor, Weapon ya Cloth jodein.</div>';
+    return;
+  }
+  const allAct = ACTIVE_PART === 'ALL' ? 'active' : '';
+  let html = `<div class="outliner-row ${allAct}" onclick="selectPartByName('ALL')"><span class="outliner-name">&#128230; All Parts (${parts.length})</span><span style="font-size:10px; color:#94a3b8;">${MODEL.nodes.length} dots</span></div>`;
+  parts.forEach(p => {
+    const cnt = MODEL.nodes.filter(n => (n.part || 'Main') === p).length;
+    const isAct = ACTIVE_PART === p ? 'active' : '';
+    const isHid = HIDDEN_PARTS.has(p);
+    const isLk = LOCKED_PARTS.has(p);
+    const esc = escapeAttr(p);
+    html += `<div class="outliner-row ${isAct}" onclick="selectPartByName('${esc}'); updateAdjustHubHeader();">
+      <span class="outliner-name" style="${isHid ? 'opacity:0.45; text-decoration:line-through;' : ''}">${esc} <span style="opacity:0.65;">(${cnt})</span></span>
+      <span class="outliner-acts" onclick="event.stopPropagation()">
+        <button class="ol-btn ${isHid ? 'on' : ''}" title="Hide/Show" onclick="ACTIVE_PART='${esc}'; toggleHideActivePart();">${isHid ? '🙈' : '👁'}</button>
+        <button class="ol-btn ${isLk ? 'on' : ''}" title="Lock/Unlock" onclick="ACTIVE_PART='${esc}'; toggleLockActivePart(); refreshPartDropdown();">${isLk ? '🔒' : '🔓'}</button>
+        <button class="ol-btn del" title="Delete Part" onclick="deletePartByName('${esc}'); updateAdjustHubHeader();">🗑</button>
+      </span>
+    </div>`;
+  });
+  strip.innerHTML = html;
+};
 
 loadPresetsInfo();
 initApp();

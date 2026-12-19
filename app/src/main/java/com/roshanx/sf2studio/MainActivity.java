@@ -99,7 +99,7 @@ public class MainActivity extends Activity {
         splashView.addView(logoView, logoLp);
 
         TextView title = new TextView(this);
-        title.setText("SF2 MDL Studio Pro v22");
+        title.setText("SF2 MDL Studio Pro v23");
         title.setTextColor(Color.WHITE);
         title.setTextSize(20f);
         title.setGravity(Gravity.CENTER);
