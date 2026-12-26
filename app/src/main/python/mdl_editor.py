@@ -1053,7 +1053,7 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
   }
 })();
 </script>
-<title>MDL CE Studio v14 — Limb Cloth, Capsule Looks & Dangling Ornaments</title>
+<title>MDL Studio Pro v26 — Limb Cloth, Capsule Looks & Dangling Ornaments</title>
 <style>
   :root {
     --bg: #090d16; --surface: #111827; --surface-2: #161f33; --border: #243047;
@@ -1296,6 +1296,123 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
   }
   .ol-btn.del { background: #7f1d1d; border-color: #ef4444; color: #fecaca; font-weight: 700; }
   .ol-btn.on { background: #38bdf8; color: #090d16; border-color: #38bdf8; }
+
+  /* ===== v26 CLEAN PRO UI & QUICK WARDROBE ACCORDION ===== */
+  body.blender-ui #panel {
+    background: #141821 !important;
+    border-left: 1px solid #262e3d !important;
+  }
+  body.blender-ui .card {
+    background: #1a202c !important;
+    border: 1px solid #2a3345 !important;
+    border-radius: 10px !important;
+    padding: 10px 11px !important;
+    margin-bottom: 8px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+    overflow: hidden;
+  }
+  body.blender-ui .card .hint {
+    display: none !important;
+  }
+  body.blender-ui .card h4 {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px;
+    color: #e2e8f0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    margin: 0 !important;
+    padding: 2px 0;
+  }
+  body.blender-ui .card.acc-collapsed > *:not(h4):not(.acc-hdr) {
+    display: none !important;
+  }
+  body.blender-ui .card .acc-arrow {
+    font-size: 10px;
+    color: #64748b;
+    margin-left: 6px;
+    transition: transform 0.18s ease;
+    flex-shrink: 0;
+  }
+  body.blender-ui .card:not(.acc-collapsed) .acc-arrow {
+    transform: rotate(180deg);
+    color: #38bdf8;
+  }
+  body.blender-ui select, body.blender-ui input[type="text"], body.blender-ui input[type="number"] {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    background: #0f141e !important;
+    border: 1px solid #2d3748 !important;
+    border-radius: 6px !important;
+    font-size: 11.5px !important;
+    padding: 5px 7px !important;
+    color: #f1f5f9 !important;
+  }
+  body.blender-ui .row {
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+  body.blender-ui .xf-row {
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    padding: 3px 0;
+  }
+  body.blender-ui .btn {
+    border-radius: 7px !important;
+    font-size: 11px !important;
+    padding: 6px 9px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+  }
+  body.blender-ui .btn.sm {
+    padding: 5px 8px !important;
+    font-size: 10.5px !important;
+  }
+  /* Fix left toolbar clipping on Pose & Anim */
+  #btnPose {
+    font-size: 10px !important;
+    padding: 4px 2px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+  }
+  /* Quick Wardrobe Bar */
+  .wardrobe-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px;
+    margin-bottom: 10px;
+    background: #0f141e;
+    border: 1px solid #263145;
+    border-radius: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .wb-pill {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 5px 8px;
+    border-radius: 7px;
+    border: 1px solid #2d3748;
+    background: #1a2232;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .wb-pill:hover, .wb-pill.active {
+    background: #2563eb;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
 </style>
 </head>
 <body>
@@ -1303,13 +1420,13 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
 <div id="shutdownOverlay">
   <div class="card" style="max-width:360px; padding:22px;">
     <h2 style="margin:0 0 8px 0;">Server Band Ho Gaya</h2>
-    <p style="margin:0; font-size:13px; color:#94a3b8;">MDL CE Studio v14 cleanly close ho gaya hai.</p>
+    <p style="margin:0; font-size:13px; color:#94a3b8;">MDL Studio Pro v26 cleanly close ho gaya hai.</p>
   </div>
 </div>
 
 <header>
   <div class="brand">
-    <div class="logo-dot">v24</div>
+    <div class="logo-dot">v26</div>
     <h1>SF2 MDL</h1>
     <button class="bl-menu-btn" id="blAddMenuBtn" onclick="toggleBlenderMenu()">+ Add &#9662;</button>
     <button class="bl-menu-btn" style="background:#1e3a5f; border-color:#38bdf8;" onclick="blAction('tab', 'transform')">&#9881; Adjust</button>
@@ -2207,6 +2324,51 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
     </div>
   </div>
 
+  <div class="card" style="border-color:#f472b6; background:linear-gradient(180deg, #1f1229 0%, #111827 100%);">
+    <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+      <h4 style="margin:0; color:#f472b6;">★ Capsule Cloth, Round Ornament &amp; Weapon Chain Builder (v25 Pro!)</h4>
+      <label style="font-size:11.5px; color:#34d399;"><input type="checkbox" id="ccClothLiveChk" checked> Live Update</label>
+    </div>
+    <p class="hint">Lalten/Dhanush ki tarah <b>gol smooth Capsule Cloth (Cloth=1)</b> banayein — Weapon Charms, Bead Mala, Round Hanging Ribbons, Halo Ornaments aur Flowing Tubes! Zero jagged edges, 100% smooth physics.</p>
+    <div class="row">
+      <select id="ccClothPresetSel" style="flex:1;" onchange="liveUpdateCapsuleCloth()">
+        <option value="bead_mala" selected>Round Bead Mala / Tassel Chain (गोल मोती माला)</option>
+        <option value="weapon_charm">Weapon Pommel Charm / Hanging Ornament</option>
+        <option value="cloth_tubes">Twin Round Flowing Cloth Tubes (गोल लटकते रिबन)</option>
+        <option value="halo_ring">Curved Back Halo / Crescent Ring + Charms</option>
+      </select>
+      <select id="ccClothMountSel" style="width:118px;" onchange="liveUpdateCapsuleCloth()">
+        <option value="chest_back" selected>Back (CHEST)</option>
+        <option value="shoulders">Shoulders (L+R)</option>
+        <option value="waist">Waist (HIP L+R)</option>
+        <option value="wrists">Wrists (L+R)</option>
+        <option value="weapon">R-Hand Weapon</option>
+        <option value="head">Head / Helmet</option>
+      </select>
+    </div>
+    <div class="xf-row">
+      <span class="xf-lbl" style="width:76px; color:#f472b6;">Length</span>
+      <input type="range" id="ccClothLen" min="14" max="90" step="2" value="44" style="flex:1;" oninput="liveUpdateCapsuleCloth()">
+      <span class="xf-val" id="vCcClothLen">44</span>
+      <span style="font-size:11px; color:#94a3b8;">Segs:</span>
+      <input type="range" id="ccClothSegs" min="3" max="10" step="1" value="6" style="width:62px;" oninput="liveUpdateCapsuleCloth()">
+      <span class="xf-val" id="vCcClothSegs" style="width:20px;">6</span>
+    </div>
+    <div class="xf-row">
+      <span class="xf-lbl" style="width:76px; color:#38bdf8;">Radius</span>
+      <input type="range" id="ccClothRad" min="1.5" max="11.0" step="0.5" value="4.0" style="flex:1;" oninput="liveUpdateCapsuleCloth()">
+      <span class="xf-val" id="vCcClothRad">4.0</span>
+      <span style="font-size:11px; color:#94a3b8;">Height Y:</span>
+      <input type="range" id="ccClothOffY" min="-35" max="35" step="1" value="0" style="width:66px;" oninput="liveUpdateCapsuleCloth()">
+      <span class="xf-val" id="vCcClothOffY" style="width:26px;">0</span>
+    </div>
+    <div class="row" style="margin-bottom:0;">
+      <button class="btn purple" onclick="buildCapsuleCloth(true)">+ Add Capsule Cloth</button>
+      <button class="btn warn sm" onclick="buildCapsuleCloth(false)">Update Selected</button>
+      <button class="btn danger sm" onclick="deleteSelectedCapsuleCloth()">Delete</button>
+    </div>
+  </div>
+
   <div class="card" style="border-color:#10b981;">
     <h4 style="margin:0 0 6px 0; color:#34d399;">★ Signature Cloth &amp; Boss Identity Pack (Unique Armor Pieces!)</h4>
     <p class="hint">Ek click mein signature cloth pieces add karein jo fight ke dauran natural flow karein — <b>Long Scarf, Torn Battle Cape, 4-Panel Samurai Tassets (zero leg clipping!) aur Floating Orbs</b>.</p>
@@ -2216,6 +2378,12 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
       <button class="btn purple sm" onclick="spawnSignaturePiece('tassets_4')">+ 4-Panel Waist Tassets</button>
       <button class="btn warn sm" onclick="spawnSignaturePiece('shoulder_mantles')">+ Twin Shoulder Mantles</button>
       <button class="btn sec sm" onclick="spawnSignaturePiece('floating_orbs')">+ 6x Floating Boss Orbs</button>
+    </div>
+    <div style="font-size:10.5px; color:#38bdf8; font-weight:700; margin:6px 0 4px 0;">NEXT-LEVEL BACK CAPES (v25 Pro Multi-Layer &amp; Split-Tail Physics)</div>
+    <div class="row" style="margin-bottom:0;">
+      <button class="btn blue sm" onclick="spawnSignaturePiece('royal_layered_cape')">+ Royal 2-Tier Layered Cape</button>
+      <button class="btn purple sm" onclick="spawnSignaturePiece('split_tail_cape')">+ Twin Split-Tail Battle Cape</button>
+      <button class="btn sm" onclick="spawnSignaturePiece('hooded_cloak_drape')">+ Wide Draped Cloak</button>
     </div>
   </div>
 
@@ -2440,6 +2608,12 @@ MDL_HTML_PAGE = r"""<!DOCTYPE html>
       <button class="btn blue sm" onclick="spawnLimbDesign('kimono_sleeves')">+ Loose Kimono Sleeves (Elbow+Arm)</button>
       <button class="btn blue sm" onclick="spawnLimbDesign('elbow_ribbons')">+ Elbow Cloth Ribbons</button>
       <button class="btn purple sm" onclick="spawnLimbDesign('wrist_streamers')">+ Wrist Flowing Bands</button>
+    </div>
+    <div style="font-size:10.5px; color:#f472b6; font-weight:700; margin:4px 0;">NEXT-LEVEL PANT &amp; HAND CLOTH (v25 Pro Anti-Clip &amp; Capsule Flow)</div>
+    <div class="row">
+      <button class="btn sm" onclick="spawnLimbDesign('pro_hakama_tails')">+ Pro Wide Hakama + Belt Tails</button>
+      <button class="btn blue sm" onclick="spawnLimbDesign('arm_capelets')">+ Flowing Arm Capelets</button>
+      <button class="btn purple sm" onclick="spawnLimbDesign('capsule_wrist_ribbons')">+ Capsule Wrist/Ankle Ribbons</button>
     </div>
     <div style="font-size:10.5px; color:#fbbf24; font-weight:700; margin:4px 0;">NEW ARM &amp; LEG ARMOR LOOKS (Sculpted Gauntlets &amp; Greaves)</div>
     <div class="row" style="margin-bottom:0;">
@@ -3439,7 +3613,7 @@ function togglePose() {
   POSE_MODE = (POSE_MODE === 'standing') ? 'official' : 'standing';
   BASE_BONES = (POSE_MODE === 'standing') ? STANDING_BONES : OFFICIAL_BONES;
   BONES = {}; Object.keys(BASE_BONES).forEach(k => { BONES[k] = [...BASE_BONES[k]]; });
-  document.getElementById('btnPose').textContent = POSE_MODE === 'standing' ? 'Pose: Standing' : 'Pose: SF2 Official';
+  document.getElementById('btnPose').textContent = POSE_MODE === 'standing' ? 'Stand' : 'SF2';
   XF_BASE = null; resetXfSlidersUI();
   if (MODEL.nodes.length) {
     MODEL.nodes.forEach(n => {
@@ -4831,7 +5005,7 @@ async function previewXml() {
   const data = await res.json(); document.getElementById('xmlPreview').textContent = (data.xml || '').slice(0, 6000);
 }
 async function stopServer() {
-  if (!confirm('MDL CE Studio v14 band karna hai?')) return;
+  if (!confirm('MDL Studio Pro v26 band karna hai?')) return;
   try { await fetch('/api/shutdown', { method: 'POST' }); } catch (e) {}
   document.getElementById('shutdownOverlay').style.display = 'flex';
 }
@@ -6091,6 +6265,74 @@ function spawnLimbDesign(kind) {
         faces.push([a, b, c], [a, c, d]);
       }
       addRibbonStrip([wr[0] + sgn*3, wr[1] - 3, wr[2] - 4], [sgn*0.2, -0.82, -0.54], [0, 0, -1], 5.5 * loose, 26 * flow, 5, 3, 'FOREARM' + suf, 1, 1.9);
+    } else if (kind === 'pro_hakama_tails') {
+      // v25 Pro Wide Hakama Pants + Flowing Waist-to-Knee Belt Tails (zero leg clipping!)
+      const fTh = makeBoneFrame(hip, knee), fSh = makeBoneFrame(knee, ankle);
+      const segs = 12, base = nodeSpecs.length;
+      const ringSpecs = [
+        { fr: fTh, t: 0.00, rad: 15.5 * Math.min(1.35, loose * 0.92), rig: 'THIGH' + suf, cloth: false, pleat: 0.5 },
+        { fr: fTh, t: 0.35, rad: 19.5 * loose, rig: 'THIGH' + suf, cloth: true, pleat: 2.2 },
+        { fr: fTh, t: 0.72, rad: 22.5 * loose, rig: 'THIGH' + suf, cloth: true, pleat: 3.0 },
+        { fr: fSh, t: 0.12, rad: 24.5 * loose, rig: 'SHIN' + suf, cloth: true, pleat: 3.4 },
+        { fr: fSh, t: 0.55, rad: 21.5 * loose, rig: 'SHIN' + suf, cloth: true, pleat: 2.8 },
+        { fr: fSh, t: 0.90, rad: 16.5 * loose, rig: 'SHIN' + suf, cloth: true, pleat: 1.6 },
+      ];
+      ringSpecs.forEach((rs, ri) => {
+        const c = [rs.fr.a[0] + rs.fr.d[0]*rs.t, rs.fr.a[1] + rs.fr.d[1]*rs.t, rs.fr.a[2] + rs.fr.d[2]*rs.t];
+        for (let k = 0; k < segs; k++) {
+          const th = (k / segs) * Math.PI * 2;
+          const rHere = rs.rad + Math.cos(th * 6) * rs.pleat;
+          const p = [
+            c[0] + (rs.fr.u[0]*Math.cos(th) + rs.fr.v[0]*Math.sin(th)) * rHere,
+            c[1] + (rs.fr.u[1]*Math.cos(th) + rs.fr.v[1]*Math.sin(th)) * rHere,
+            c[2] + (rs.fr.u[2]*Math.cos(th) + rs.fr.v[2]*Math.sin(th)) * rHere,
+          ];
+          nodeSpecs.push({ p, cloth: rs.cloth, rig: rs.rig });
+        }
+        if (ri > 0) {
+          for (let k = 0; k < segs; k++) {
+            const nk = (k + 1) % segs;
+            const a = base + (ri - 1)*segs + k, b = base + (ri - 1)*segs + nk;
+            const d = base + ri*segs + k, e = base + ri*segs + nk;
+            faces.push([a, b, e], [a, e, d]);
+          }
+        }
+      });
+      const tailOrigin = [hip[0] + sgn * 16.5, hip[1] + 2, hip[2] - 4];
+      addRibbonStrip(tailOrigin, [sgn * 0.14, -0.96, -0.22], [sgn * 0.25, -0.1, -0.95], 9.0 * loose, 54 * flow, 7, 3, 'THIGH' + suf, 1, 2.6);
+    } else if (kind === 'arm_capelets') {
+      const elOrig = [el[0] + sgn * 3.5, el[1] - 1.5, el[2] - 3.5];
+      addRibbonStrip(elOrig, [sgn * 0.18, -0.94, -0.28], [sgn * 0.2, -0.15, -0.96], 14.5 * loose, 48 * flow, 7, 4, 'FOREARM' + suf, 1, 2.8);
+      const wrOrig = [wr[0] + sgn * 2.0, wr[1] - 1.0, wr[2] - 2.5];
+      addRibbonStrip(wrOrig, [sgn * 0.12, -0.95, -0.28], [0, -0.1, -0.99], 9.0 * loose, 34 * flow, 6, 3, 'FOREARM' + suf, 1, 2.2);
+    } else if (kind === 'capsule_wrist_ribbons') {
+      const pref = (document.getElementById('nodePrefix').value.trim() || 'kl') + 'CapLimb' + (PART_COUNTER++) + '_';
+      if (!MODEL.capsules) MODEL.capsules = [];
+      const partName = `CapsuleLimbRibbons_${PART_COUNTER}`;
+      [[wr, 'FOREARM' + suf, 34 * flow, 3.0], [ankle, 'SHIN' + suf, 26 * flow, 2.8]].forEach(([orig, rig, len, rad], ci) => {
+        const segs = 5;
+        let prevN = null;
+        for (let k = 0; k <= segs; k++) {
+          const t = k / segs;
+          const nn = `${pref}${s}_${ci}_${k}`;
+          MODEL.nodes.push({
+            name: nn, type: 'MacroNode',
+            x: orig[0] + sgn * (3 + t * 5), y: orig[1] - t * len * 0.85, z: orig[2] - 3 - t * len * 0.55,
+            mass: k === 0 ? 1.0 : +(0.12 + t * 0.14).toFixed(2), fixed: false, cloth: k > 0,
+            attenuation: +(0.35 + t * 0.35).toFixed(2), children: [], lcc: [], part: partName, rig_override: rig
+          });
+          if (prevN) {
+            const en = `${pref}E_${s}_${ci}_${k}`;
+            const pA = MODEL.nodes[MODEL.nodes.length - 2], pB = MODEL.nodes[MODEL.nodes.length - 1];
+            const elen = Math.max(2, Math.hypot(pB.x - pA.x, pB.y - pA.y, pB.z - pA.z));
+            MODEL.edges.push({ name: en, end1: prevN, end2: nn, length: +elen.toFixed(2), cloth: true });
+            const r1 = +(rad * (1.0 - (k - 1) / segs * 0.55)).toFixed(2);
+            const r2 = +(rad * (1.0 - k / segs * 0.65)).toFixed(2);
+            MODEL.capsules.push({ name: `${pref}Cap_${s}_${ci}_${k}`, edge: en, r1, r2, m1: 0, m2: 1, part: partName });
+          }
+          prevN = nn;
+        }
+      });
     } else if (kind === 'arm_gauntlets') {
       // Sculpted Flared Warrior Gauntlets (Forearm bracer + flared blade fin)
       const fr = makeBoneFrame(el, wr);
@@ -6177,7 +6419,7 @@ function spawnLimbDesign(kind) {
   if (!nodeSpecs.length) return setStatus('Limb design generate nahi ho paya.');
   const labelMap = {
     hakama: 'HakamaPants', thigh_drape: 'ThighCloth', shin_wraps: 'ShinWraps',
-    kimono_sleeves: 'KimonoSleeves', elbow_ribbons: 'ElbowRibbons', wrist_streamers: 'WristBands',
+    kimono_sleeves: 'KimonoSleeves', pro_hakama_tails: 'ProHakamaTails', arm_capelets: 'ArmCapelets', capsule_wrist_ribbons: 'CapsuleWristRibbons', elbow_ribbons: 'ElbowRibbons', wrist_streamers: 'WristBands',
     arm_gauntlets: 'ArmGauntlets', elbow_guards: 'ElbowGuards', leg_greaves: 'LegGreaves', knee_plates: 'KneePlates'
   };
   appendRiggedPart(`${labelMap[kind] || kind}_${PART_COUNTER}`, nodeSpecs, faces);
@@ -7119,6 +7361,90 @@ function spawnSignaturePiece(kind) {
       m.faces.forEach(f => faces.push([f[0] + off, f[1] + off, f[2] + off]));
     }
     appendGeneratedPart(`FloatingOrbs_${PART_COUNTER}`, verts, faces, new Set(), 'CHEST');
+  } else if (kind === 'royal_layered_cape') {
+    const verts = [], faces = [], clothSet = new Set();
+    const rows = 9, cols = 7;
+    for (let r = 0; r < rows; r++) {
+      const t = r / (rows - 1);
+      const halfW = 21 + t * 18;
+      for (let c = 0; c < cols; c++) {
+        const u = (c / (cols - 1)) * 2 - 1;
+        const idx = verts.length;
+        const x = ch[0] + u * halfW;
+        const y = (ch[1] + 22) - t * 145;
+        const z = (ch[2] - 11.5) - t * 24 - Math.sin(t * Math.PI * 1.4) * 7.5 + (u * u) * 5.0;
+        verts.push([x, y, z]);
+        if (r >= 1) clothSet.add(idx);
+      }
+    }
+    for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+      const a = r * cols + c, b = a + 1, d = a + cols, e = d + 1;
+      faces.push([a, b, e], [a, e, d]);
+    }
+    const base2 = verts.length, r2 = 4;
+    for (let r = 0; r < r2; r++) {
+      const t = r / (r2 - 1);
+      const halfW = 24 + t * 12;
+      for (let c = 0; c < cols; c++) {
+        const u = (c / (cols - 1)) * 2 - 1;
+        const idx = verts.length;
+        const x = ch[0] + u * halfW;
+        const y = (ch[1] + 24) - t * 48;
+        const z = (ch[2] - 15.0) - t * 10 + (u * u) * 6.0;
+        verts.push([x, y, z]);
+        if (r >= 1) clothSet.add(idx);
+      }
+    }
+    for (let r = 0; r < r2 - 1; r++) for (let c = 0; c < cols - 1; c++) {
+      const a = base2 + r * cols + c, b = a + 1, d = a + cols, e = d + 1;
+      faces.push([a, b, e], [a, e, d]);
+    }
+    appendGeneratedPart(`RoyalLayeredCape_${PART_COUNTER}`, verts, faces, clothSet, 'CHEST');
+  } else if (kind === 'split_tail_cape') {
+    const verts = [], faces = [], clothSet = new Set();
+    [-1, 1].forEach((sgn) => {
+      const base = verts.length, rows = 9, cols = 4;
+      for (let r = 0; r < rows; r++) {
+        const t = r / (rows - 1);
+        const w = 10 + t * 7.5;
+        const xCenter = ch[0] + sgn * (9.5 + t * 11.0);
+        const y = (ch[1] + 20) - t * 142;
+        const z = (ch[2] - 12.0) - t * 26 - Math.sin(t * 4.0) * 4.5;
+        for (let c = 0; c < cols; c++) {
+          const u = (c / (cols - 1)) * 2 - 1;
+          const idx = verts.length;
+          verts.push([xCenter + u * w, y, z + Math.abs(u) * 2.5]);
+          if (r >= 1) clothSet.add(idx);
+        }
+      }
+      for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+        const a = base + r * cols + c, b = a + 1, d = a + cols, e = d + 1;
+        faces.push([a, b, e], [a, e, d]);
+      }
+    });
+    appendGeneratedPart(`SplitTailCape_${PART_COUNTER}`, verts, faces, clothSet, 'CHEST');
+  } else if (kind === 'hooded_cloak_drape') {
+    const verts = [], faces = [], clothSet = new Set();
+    const rows = 8, cols = 9;
+    for (let r = 0; r < rows; r++) {
+      const t = r / (rows - 1);
+      const halfW = 22 + t * 22;
+      for (let c = 0; c < cols; c++) {
+        const u = (c / (cols - 1)) * 2 - 1;
+        const idx = verts.length;
+        const pleat = Math.sin(c * 2.2) * (1.2 + t * 3.2);
+        const x = ch[0] + u * halfW;
+        const y = (ch[1] + 24) - t * 136;
+        const z = (ch[2] - 12.5) - t * 22 + (u * u) * 8.5 + pleat;
+        verts.push([x, y, z]);
+        if (r >= 1) clothSet.add(idx);
+      }
+    }
+    for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
+      const a = r * cols + c, b = a + 1, d = a + cols, e = d + 1;
+      faces.push([a, b, e], [a, e, d]);
+    }
+    appendGeneratedPart(`WideCloakDrape_${PART_COUNTER}`, verts, faces, clothSet, 'CHEST');
   }
 }
 
@@ -7227,6 +7553,160 @@ function liveUpdateHangingProp() {
 function deleteSelectedHangingProp() {
   if (!HP_CONFIGS[ACTIVE_PART]) return setStatus('Pehle koi Hanging Prop select karein!');
   deletePartByName(ACTIVE_PART);
+}
+
+const CC_CLOTH_CONFIGS = {};
+
+function readCapsuleClothUI() {
+  const len = parseFloat(document.getElementById('ccClothLen').value) || 44;
+  const segs = parseInt(document.getElementById('ccClothSegs').value) || 6;
+  const rad = parseFloat(document.getElementById('ccClothRad').value) || 4.0;
+  const offY = parseFloat(document.getElementById('ccClothOffY').value) || 0;
+  document.getElementById('vCcClothLen').textContent = len;
+  document.getElementById('vCcClothSegs').textContent = segs;
+  document.getElementById('vCcClothRad').textContent = rad.toFixed(1);
+  document.getElementById('vCcClothOffY').textContent = offY;
+  return {
+    preset: document.getElementById('ccClothPresetSel').value,
+    mount: document.getElementById('ccClothMountSel').value,
+    len, segs, rad, offY
+  };
+}
+
+function liveUpdateCapsuleCloth() {
+  readCapsuleClothUI();
+  if (document.getElementById('ccClothLiveChk')?.checked && CC_CLOTH_CONFIGS[ACTIVE_PART]) {
+    buildCapsuleCloth(false, true);
+  }
+}
+
+function deleteSelectedCapsuleCloth() {
+  if (!CC_CLOTH_CONFIGS[ACTIVE_PART]) return setStatus('Pehle koi Capsule Cloth part select karein!');
+  pushUndo();
+  const partName = ACTIVE_PART;
+  const oldNodes = new Set(MODEL.nodes.filter(n => n.part === partName).map(n => n.name));
+  const oldEdges = new Set(MODEL.edges.filter(e => oldNodes.has(e.end1) || oldNodes.has(e.end2)).map(e => e.name));
+  MODEL.nodes = MODEL.nodes.filter(n => !oldNodes.has(n.name));
+  MODEL.edges = MODEL.edges.filter(e => !oldNodes.has(e.end1) && !oldNodes.has(e.end2));
+  MODEL.capsules = (MODEL.capsules || []).filter(c => c.part !== partName && !oldEdges.has(c.edge));
+  delete CC_CLOTH_CONFIGS[partName];
+  ACTIVE_PART = 'ALL';
+  syncAllUI();
+  setStatus(`Deleted Capsule Cloth: ${partName}`);
+}
+
+function buildCapsuleCloth(forceNew = false, skipUndo = false) {
+  const cfg = readCapsuleClothUI();
+  const partName = (!forceNew && CC_CLOTH_CONFIGS[ACTIVE_PART]) ? ACTIVE_PART : `CapCloth_${cfg.preset}_${PART_COUNTER++}`;
+  if (!skipUndo) pushUndo();
+  XF_BASE = null; resetXfSlidersUI();
+
+  const oldNodes = new Set(MODEL.nodes.filter(n => n.part === partName).map(n => n.name));
+  if (oldNodes.size) {
+    const oldEdges = new Set(MODEL.edges.filter(e => oldNodes.has(e.end1) || oldNodes.has(e.end2)).map(e => e.name));
+    MODEL.nodes = MODEL.nodes.filter(n => !oldNodes.has(n.name));
+    MODEL.edges = MODEL.edges.filter(e => !oldNodes.has(e.end1) && !oldNodes.has(e.end2));
+    MODEL.capsules = (MODEL.capsules || []).filter(c => c.part !== partName && !oldEdges.has(c.edge));
+  }
+
+  const B = BASE_BONES;
+  const ch = B.NChest, hp = [(B.NHip_1[0]+B.NHip_2[0])*0.5, (B.NHip_1[1]+B.NHip_2[1])*0.5, (B.NHip_1[2]+B.NHip_2[2])*0.5];
+  const anchors = [];
+  if (cfg.mount === 'chest_back') {
+    anchors.push({ p: [ch[0], ch[1] + 16 + cfg.offY, ch[2] - 13], rig: 'CHEST', sgn: 0 });
+  } else if (cfg.mount === 'shoulders') {
+    anchors.push({ p: [B.NShoulder_1[0] + 6, B.NShoulder_1[1] + 2 + cfg.offY, B.NShoulder_1[2] - 6], rig: 'CHEST', sgn: 1 });
+    anchors.push({ p: [B.NShoulder_2[0] - 6, B.NShoulder_2[1] + 2 + cfg.offY, B.NShoulder_2[2] - 6], rig: 'CHEST', sgn: -1 });
+  } else if (cfg.mount === 'waist') {
+    anchors.push({ p: [B.NHip_1[0] + 12, hp[1] + 2 + cfg.offY, hp[2] - 5], rig: 'HIP', sgn: 1 });
+    anchors.push({ p: [B.NHip_2[0] - 12, hp[1] + 2 + cfg.offY, hp[2] - 5], rig: 'HIP', sgn: -1 });
+  } else if (cfg.mount === 'wrists') {
+    anchors.push({ p: [B.NWrist_1[0] + 2, B.NWrist_1[1] + cfg.offY, B.NWrist_1[2] - 2], rig: 'FOREARM_1', sgn: 1 });
+    anchors.push({ p: [B.NWrist_2[0] - 2, B.NWrist_2[1] + cfg.offY, B.NWrist_2[2] - 2], rig: 'FOREARM_2', sgn: -1 });
+  } else if (cfg.mount === 'weapon') {
+    const w = B.NWeapon_1 || B.NWrist_1;
+    anchors.push({ p: [w[0], w[1] + cfg.offY, w[2] - 3], rig: 'WEAPON_1', sgn: 1 });
+  } else {
+    const hd = B.NHead || B.NTop;
+    anchors.push({ p: [hd[0], hd[1] + 4 + cfg.offY, hd[2] - 10], rig: 'HEAD', sgn: 0 });
+  }
+
+  const pref = (document.getElementById('nodePrefix').value.trim() || 'kl') + 'CC' + (PART_COUNTER++) + '_';
+  if (!MODEL.capsules) MODEL.capsules = [];
+
+  const addCapsuleChain = (origin, rig, sgn, tag, lenMult = 1.0, radMult = 1.0, zBack = -0.35) => {
+    let prevN = null;
+    const totalLen = cfg.len * lenMult;
+    for (let k = 0; k <= cfg.segs; k++) {
+      const t = k / cfg.segs;
+      const nn = `${pref}${tag}_${k}`;
+      const x = origin[0] + sgn * (t * 8.0);
+      const y = origin[1] - t * totalLen * 0.92;
+      const z = origin[2] + t * totalLen * zBack;
+      MODEL.nodes.push({
+        name: nn, type: 'MacroNode', x, y, z,
+        mass: k === 0 ? 1.0 : +(0.12 + t * 0.22).toFixed(2),
+        fixed: false, cloth: k > 0,
+        attenuation: +(0.32 + t * 0.36).toFixed(2),
+        children: [], lcc: [], part: partName, rig_override: rig
+      });
+      if (prevN) {
+        const en = `${pref}E_${tag}_${k}`;
+        const pA = MODEL.nodes[MODEL.nodes.length - 2], pB = MODEL.nodes[MODEL.nodes.length - 1];
+        const elen = Math.max(2, Math.hypot(pB.x - pA.x, pB.y - pA.y, pB.z - pA.z));
+        MODEL.edges.push({ name: en, end1: prevN, end2: nn, length: +elen.toFixed(2), cloth: true });
+        let r1 = cfg.rad * radMult, r2 = cfg.rad * radMult;
+        if (cfg.preset === 'bead_mala') {
+          r1 = (k % 2 === 1) ? cfg.rad * 1.15 * radMult : cfg.rad * 0.45 * radMult;
+          r2 = (k % 2 === 1) ? cfg.rad * 0.45 * radMult : cfg.rad * 1.15 * radMult;
+        } else if (cfg.preset === 'weapon_charm') {
+          r1 = k === cfg.segs ? cfg.rad * 1.35 * radMult : cfg.rad * 0.42 * radMult;
+          r2 = k === cfg.segs ? cfg.rad * 0.35 * radMult : cfg.rad * 0.48 * radMult;
+        } else {
+          r1 = cfg.rad * radMult * (1.0 - (k - 1) / cfg.segs * 0.45);
+          r2 = cfg.rad * radMult * (1.0 - k / cfg.segs * 0.55);
+        }
+        MODEL.capsules.push({ name: `${pref}Cap_${tag}_${k}`, edge: en, r1: +r1.toFixed(2), r2: +r2.toFixed(2), m1: 0, m2: 1, part: partName });
+      }
+      prevN = nn;
+    }
+  };
+
+  if (cfg.preset === 'halo_ring') {
+    const base = anchors[0];
+    const ringSegs = Math.max(6, cfg.segs * 2), R = cfg.len * 0.65;
+    let prev = null;
+    for (let k = 0; k <= ringSegs; k++) {
+      const th = -Math.PI * 0.25 + (k / ringSegs) * Math.PI * 1.5;
+      const nn = `${pref}Halo_${k}`;
+      MODEL.nodes.push({
+        name: nn, type: 'MacroNode',
+        x: base.p[0] + Math.cos(th) * R, y: base.p[1] + 10 + Math.sin(th) * R, z: base.p[2] - 6,
+        mass: 1.0, fixed: false, cloth: false, attenuation: 0.35, children: [], lcc: [], part: partName, rig_override: base.rig
+      });
+      if (prev) {
+        const en = `${pref}EH_${k}`;
+        const pA = MODEL.nodes[MODEL.nodes.length - 2], pB = MODEL.nodes[MODEL.nodes.length - 1];
+        const elen = Math.max(2, Math.hypot(pB.x - pA.x, pB.y - pA.y, pB.z - pA.z));
+        MODEL.edges.push({ name: en, end1: prev, end2: nn, length: +elen.toFixed(2), cloth: false });
+        MODEL.capsules.push({ name: `${pref}CapH_${k}`, edge: en, r1: +(cfg.rad * 0.75).toFixed(2), r2: +(cfg.rad * 0.75).toFixed(2), m1: 0, m2: 1, part: partName });
+      }
+      prev = nn;
+    }
+    addCapsuleChain([base.p[0] - R * 0.7, base.p[1] + 4, base.p[2] - 6], base.rig, -1, 'HaloL', 0.65, 0.85, -0.2);
+    addCapsuleChain([base.p[0] + R * 0.7, base.p[1] + 4, base.p[2] - 6], base.rig, 1, 'HaloR', 0.65, 0.85, -0.2);
+  } else if (cfg.preset === 'cloth_tubes' && anchors.length === 1) {
+    const a = anchors[0];
+    addCapsuleChain([a.p[0] - 8, a.p[1], a.p[2]], a.rig, -1, 'TubeL', 1.0, 1.0, -0.4);
+    addCapsuleChain([a.p[0] + 8, a.p[1], a.p[2]], a.rig, 1, 'TubeR', 1.0, 1.0, -0.4);
+  } else {
+    anchors.forEach((a, idx) => addCapsuleChain(a.p, a.rig, a.sgn, `C${idx}`, 1.0, 1.0, -0.32));
+  }
+
+  CC_CLOTH_CONFIGS[partName] = cfg;
+  ACTIVE_PART = partName;
+  syncAllUI();
+  setStatus(`Capsule Cloth "${partName}" ready! ▶ Anim dabakar smooth round swing dekhein.`);
 }
 
 function buildHangingProp(forceNew = false, skipUndo = false) {
@@ -8262,6 +8742,83 @@ renderPartsStrip = function(parts) {
 
 loadPresetsInfo();
 initApp();
+
+
+// ===== v26 CLEAN PRO UI: AUTO-ACCORDION & 1-TAP QUICK WARDROBE =====
+(function initCleanProUI() {
+  function setupAccordions() {
+    const tabBuild = document.getElementById('tab-build');
+    if (!tabBuild || tabBuild.dataset.v26Init) return;
+    tabBuild.dataset.v26Init = '1';
+
+    const cards = Array.from(tabBuild.querySelectorAll(':scope > .card'));
+    cards.forEach((card, idx) => {
+      const h4 = card.querySelector('h4');
+      if (!h4) return;
+      const hdrParent = (h4.parentElement && h4.parentElement !== card && h4.parentElement.classList.contains('row'))
+        ? h4.parentElement : h4;
+      hdrParent.classList.add('acc-hdr');
+      hdrParent.style.cursor = 'pointer';
+      if (!h4.querySelector('.acc-arrow')) {
+        const sp = document.createElement('span');
+        sp.className = 'acc-arrow';
+        sp.textContent = '▼';
+        h4.appendChild(sp);
+      }
+      // Collapse all cards by default except the first one
+      if (idx > 0) card.classList.add('acc-collapsed');
+      hdrParent.addEventListener('click', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'BUTTON' || e.target.tagName === 'LABEL') return;
+        const wasCollapsed = card.classList.contains('acc-collapsed');
+        cards.forEach(c => c.classList.add('acc-collapsed'));
+        if (wasCollapsed) card.classList.remove('acc-collapsed');
+      });
+    });
+
+    // Build 1-Tap Quick Wardrobe Bar at top of #tab-build
+    const bar = document.createElement('div');
+    bar.className = 'wardrobe-bar';
+    const cats = [
+      { label: '🧥 Capes', match: 'Signature Cloth' },
+      { label: '👖 Pants & Arms', match: 'Limb' },
+      { label: '🔮 Capsule Cloth', match: 'Capsule Cloth' },
+      { label: '🏮 Hanging', match: 'Hanging Pole' },
+      { label: '👒 Hats', match: 'Hat' },
+      { label: '✨ Ornaments', match: 'Dangling Ornaments' },
+      { label: '⚔️ Weapons', match: 'Weapons' }
+    ];
+    cats.forEach((cat, ci) => {
+      const btn = document.createElement('button');
+      btn.className = 'wb-pill' + (ci === 0 ? ' active' : '');
+      btn.textContent = cat.label;
+      btn.onclick = () => {
+        bar.querySelectorAll('.wb-pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        let target = null;
+        cards.forEach(c => {
+          const title = (c.querySelector('h4')?.textContent || '').toLowerCase();
+          if (!target && title.includes(cat.match.toLowerCase())) {
+            target = c;
+          }
+          c.classList.add('acc-collapsed');
+        });
+        if (target) {
+          target.classList.remove('acc-collapsed');
+          target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      };
+      bar.appendChild(btn);
+    });
+    tabBuild.insertBefore(bar, tabBuild.firstChild);
+    // Open Capes card initially for clean first impression
+    bar.querySelector('.wb-pill')?.click();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupAccordions);
+  } else {
+    setupAccordions();
+  }
+})();
 
 </script>
 </body>
